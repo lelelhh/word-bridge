@@ -48855,7 +48855,7 @@ function newStudent(def) {
     profile: { name: def.nick || def.grade, avatar: null, body: def.body },
     bridges: [], weak: [], sessions: [],
     settings: { rate: 0.85, accent: 'en-GB' }, auto: {},
-    wordsDone: 0, crossed: {}, scene: 'bridge'
+    wordsDone: 0, crossed: {}, rev: {}, scene: 'bridge'
   };
 }
 function ensureStudents() {
@@ -48890,6 +48890,7 @@ function stashStudent() {
   st.auto = S.auto;
   st.wordsDone = S.wordsDone || 0;
   st.crossed = S.crossed || {};
+  st.rev = S.rev || {};
   st.scene = S.scene || 'bridge';
 }
 /* 读取某个学生到工作副本 */
@@ -48907,6 +48908,7 @@ function loadStudent(id) {
   S.auto = st.auto || (st.auto = {});
   S.wordsDone = st.wordsDone || 0;
   S.crossed = st.crossed || (st.crossed = {});
+  S.rev = st.rev || (st.rev = {});
   S.scene = st.scene || 'bridge';
 }
 /* 只显示名字，不带年级 */
